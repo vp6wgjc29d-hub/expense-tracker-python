@@ -69,10 +69,17 @@
   </div>
   <div class="card">
     <p class="total">Total: $<span id="total">0.00</span></p>
+    <label for="filter">Show category</label>
+    <select id="filter" onchange="render()">
+      <option value="all">all</option><option>food</option><option>travel</option>
+      <option>study</option><option>shopping</option><option>other</option>
+    </select>
     <ul id="list"></ul>
+    <p id="categoryTotals" style="text-align:center;color:#55557a"></p>
   </div>
 </main>
 <script>
+// Load saved expenses from the browser, or start with an empty list
 let expenses = JSON.parse(localStorage.getItem("expenses") || "[]");
 
 function save() {
@@ -80,14 +87,31 @@ function save() {
 }
 
 function render() {
+  const filter = document.getElementById("filter").value;
+  const visible = expenses
+    .map((item, index) => ({ ...item, index }))
+    .filter(item => filter === "all" || item.category === filter);
+
   const list = document.getElementById("list");
-  list.innerHTML = expenses.length === 0 ? '<li class="empty">No expenses yet. Add your first one above! 🌱</li>' : expenses.map((item, i) =>
-    `<li><span>${item.name} (${item.category})</span>
-     <span>$${item.amount.toFixed(2)}
-     <button class="delete" onclick="deleteExpense(${i})">Delete</button></span></li>`
-  ).join("");
+  list.innerHTML = visible.length === 0
+    ? '<li class="empty">No expenses here yet. Add your first one above! 🌱</li>'
+    : visible.map(item =>
+        `<li><span>${item.name} (${item.category})<br><small>${item.date || ""}</small></span>
+         <span>$${item.amount.toFixed(2)}
+         <button class="delete" onclick="deleteExpense(${item.index})">Delete</button></span></li>`
+      ).join("");
+
   const total = expenses.reduce((sum, item) => sum + item.amount, 0);
   document.getElementById("total").textContent = total.toFixed(2);
+
+  const byCategory = {};
+  expenses.forEach(item => {
+    byCategory[item.category] = (byCategory[item.category] || 0) + item.amount;
+  });
+  document.getElementById("categoryTotals").textContent =
+    Object.entries(byCategory)
+      .map(([category, amount]) => `${category}: $${amount.toFixed(2)}`)
+      .join("  •  ");
 }
 
 function addExpense() {
@@ -98,9 +122,11 @@ function addExpense() {
     alert("Please enter a name and a valid amount.");
     return;
   }
-  expenses.push({ name, amount, category });
+  const date = new Date().toLocaleDateString("en-CA");
+  expenses.push({ name, amount, category, date });
   document.getElementById("name").value = "";
   document.getElementById("amount").value = "";
+  document.getElementById("name").focus();
   save();
   render();
 }
@@ -110,6 +136,11 @@ function deleteExpense(index) {
   save();
   render();
 }
+
+// Pressing Enter in the amount box also adds the expense
+document.getElementById("amount").addEventListener("keydown", event => {
+  if (event.key === "Enter") addExpense();
+});
 
 render();
 </script>
