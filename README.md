@@ -1,6 +1,6 @@
-# Expense Tracker (Python)
+# Expense Tracker (Python + Website)
 
-A beginner-friendly command-line expense tracker built by **Prashanthi**, a Seneca Polytechnic Computer Programming and Analysis student, while learning Python with Harvard CS50's Introduction to Programming with Python.
+A beginner-friendly expense tracker built by **Prashanthi**, a Seneca Polytechnic Computer Programming and Analysis student, while learning Python with Harvard CS50's Introduction to Programming with Python. It has two versions: a Python command-line version and a website version.
 
 ## What this project does
 
@@ -12,11 +12,19 @@ A beginner-friendly command-line expense tracker built by **Prashanthi**, a Sene
 
 ## Technologies used
 
-- Python 3
-- JSON file storage
-- Command-line interface (CLI)
+- Python 3 (command-line version)
+- HTML, CSS and JavaScript (website version)
+- JSON file storage in Python, `localStorage` in the browser
 
 ## How to run
+
+### Website version
+
+Open `index.html` in a web browser, or use the GitHub Pages live demo if enabled:
+
+https://vp6wgjc29d-hub.github.io/expense-tracker-python/
+
+### Python version
 
 ```bash
 python expense_tracker.py
@@ -48,7 +56,8 @@ Total: $4.50
 
 ```text
 expense-tracker-python/
-├── expense_tracker.py   # Main program
+├── index.html           # Website version
+├── expense_tracker.py   # Python command-line version
 ├── README.md            # Project documentation
 └── .gitignore           # Ignores local expense data
 ```
@@ -68,7 +77,7 @@ expense-tracker-python/
 - Show totals by category
 - Search expenses by name
 - Move storage from JSON to SQLite
-- Build a web version with Python and JavaScript
+- Add category totals and charts to the website
 
 ## Author
 
