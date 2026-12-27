@@ -1,0 +1,44 @@
+* { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin: 0; min-height: 100vh; color: #2d2d44; padding: 24px 0 48px;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+  h1 { text-align: center; color: white; font-size: 38px; margin: 24px 0 4px;
+       text-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  .subtitle { text-align: center; color: rgba(255,255,255,.9); margin: 0 0 20px; }
+  .card {
+    background: rgba(255,255,255,.97); border-radius: 20px; padding: 24px;
+    margin: 16px 0; box-shadow: 0 12px 32px rgba(0,0,0,.22);
+  }
+  label { font-size: 14px; font-weight: 600; color: #55557a; }
+  input, select {
+    padding: 13px 14px; font-size: 16px; margin: 6px 0 14px; width: 100%;
+    border: 2px solid #e3e3f2; border-radius: 12px; background: #fafaff;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  input:focus, select:focus {
+    outline: none; border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102,126,234,.18);
+  }
+  button {
+    padding: 14px; font-size: 17px; font-weight: 700; width: 100%;
+    background: linear-gradient(135deg, #667eea, #764ba2); color: white;
+    border: 0; border-radius: 12px; cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+  }
+  button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(118,75,162,.4); }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 13px 14px; margin: 8px 0; background: #f6f6ff;
+    border-radius: 12px; border-left: 5px solid #667eea;
+  }
+  .delete {
+    width: auto; background: #ffe3e3; color: #c92a2a; padding: 7px 12px;
+    font-size: 14px; border-radius: 9px;
+  }
+  .delete:hover { background: #ffc9c9; box-shadow: none; transform: none; }
+  .total { font-size: 26px; font-weight: 800; text-align: center; color: #5b4bc4; margin: 4px 0 14px; }
+  .empty { text-align: center; color: #8888aa; padding: 10px 0; }

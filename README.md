@@ -56,7 +56,9 @@ Total: $4.50
 
 ```text
 expense-tracker-python/
-├── index.html           # Website version
+├── index.html           # Website structure (HTML)
+├── style.css            # Website design (CSS)
+├── script.js            # Website logic (JavaScript)
 ├── expense_tracker.py   # Python command-line version
 ├── README.md            # Project documentation
 └── .gitignore           # Ignores local expense data
